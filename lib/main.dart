@@ -24,6 +24,7 @@ import 'package:opennutritracker/core/utils/theme_mode_provider.dart';
 import 'package:opennutritracker/features/activity_detail/activity_detail_screen.dart';
 import 'package:opennutritracker/features/add_meal/presentation/add_meal_screen.dart';
 import 'package:opennutritracker/features/add_activity/presentation/add_activity_screen.dart';
+import 'package:opennutritracker/features/ai_meal_capture/presentation/screens/ai_capture_screen.dart';
 import 'package:opennutritracker/features/edit_meal/presentation/edit_meal_screen.dart';
 import 'package:opennutritracker/features/onboarding/onboarding_screen.dart';
 import 'package:opennutritracker/features/fasting/presentation/fasting_screen.dart';
@@ -49,17 +50,14 @@ Future<void> main() async {
 
   // Drop cached remote-search results that haven't been touched in 90
   // days. Done once per app start; no need to schedule a recurring task.
-  unawaited(
-    locator<RemoteSearchCacheDataSource>().pruneStale(const Duration(days: 90)),
-  );
+  unawaited(locator<RemoteSearchCacheDataSource>().pruneStale(const Duration(days: 90)));
 
   final isUserInitialized = await locator<UserDataSource>().hasUserData();
   final configRepo = locator<ConfigRepository>();
 
   final config = await configRepo.getConfig();
   final savedLocaleCode = await configRepo.getSelectedLocale();
-  final savedLocale =
-      savedLocaleCode != null ? Locale(savedLocaleCode) : null;
+  final savedLocale = savedLocaleCode != null ? Locale(savedLocaleCode) : null;
 
   // #312: Restore scheduled notifications after app start / device reboot.
   // Load the user's localized strings first — there's no widget tree yet, so
@@ -68,8 +66,7 @@ Future<void> main() async {
   // in the OS settings, so this keeps them in the user's language instead of
   // reverting to English on each launch.
   if (config.notificationsEnabled) {
-    await S.load(
-        savedLocale ?? WidgetsBinding.instance.platformDispatcher.locale);
+    await S.load(savedLocale ?? WidgetsBinding.instance.platformDispatcher.locale);
     final s = S.current;
     final notificationService = locator<NotificationService>();
     await notificationService.initialize();
@@ -82,8 +79,7 @@ Future<void> main() async {
       channelDescription: s.notificationsDailyReminderChannelDescription,
     );
   }
-  final hasAcceptedAnonymousData =
-      await configRepo.getConfigHasAcceptedAnonymousData();
+  final hasAcceptedAnonymousData = await configRepo.getConfigHasAcceptedAnonymousData();
   final savedAppTheme = await configRepo.getConfigAppTheme();
   final savedUsesKilojoules = config.usesKilojoules;
   final savedUseMaterialYou = config.useMaterialYou;
@@ -94,12 +90,24 @@ Future<void> main() async {
   // sentry enabled, else run without it
   if (kReleaseMode && hasAcceptedAnonymousData) {
     log.info('Starting App with Sentry enabled ...');
-    _runAppWithSentryReporting(isUserInitialized, savedAppTheme, savedLocale,
-        savedUsesKilojoules, savedUseMaterialYou, savedAccentColor);
+    _runAppWithSentryReporting(
+      isUserInitialized,
+      savedAppTheme,
+      savedLocale,
+      savedUsesKilojoules,
+      savedUseMaterialYou,
+      savedAccentColor,
+    );
   } else {
     log.info('Starting App ...');
-    runAppWithChangeNotifiers(isUserInitialized, savedAppTheme, savedLocale,
-        savedUsesKilojoules, savedUseMaterialYou, savedAccentColor);
+    runAppWithChangeNotifiers(
+      isUserInitialized,
+      savedAppTheme,
+      savedLocale,
+      savedUsesKilojoules,
+      savedUseMaterialYou,
+      savedAccentColor,
+    );
   }
 }
 
@@ -116,8 +124,14 @@ void _runAppWithSentryReporting(
       options.dsn = Env.sentryDns;
       options.tracesSampleRate = 1.0;
     },
-    appRunner: () => runAppWithChangeNotifiers(isUserInitialized, savedAppTheme,
-        savedLocale, savedUsesKilojoules, savedUseMaterialYou, savedAccentColor),
+    appRunner: () => runAppWithChangeNotifiers(
+      isUserInitialized,
+      savedAppTheme,
+      savedLocale,
+      savedUsesKilojoules,
+      savedUseMaterialYou,
+      savedAccentColor,
+    ),
   );
 }
 
@@ -128,28 +142,22 @@ void runAppWithChangeNotifiers(
   bool savedUsesKilojoules,
   bool savedUseMaterialYou,
   int? savedAccentColor,
-) =>
-    runApp(
-      MultiProvider(
-        providers: [
-          ChangeNotifierProvider(
-            create: (_) => ThemeModeProvider(
-              appTheme: savedAppTheme,
-              useMaterialYou: savedUseMaterialYou,
-              accentColor: savedAccentColor,
-            ),
-          ),
-          ChangeNotifierProvider(
-            create: (_) => LocaleProvider(locale: savedLocale),
-          ),
-          ChangeNotifierProvider(
-            create: (_) =>
-                EnergyUnitProvider(usesKilojoules: savedUsesKilojoules),
-          ),
-        ],
-        child: OpenNutriTrackerApp(userInitialized: userInitialized),
+) => runApp(
+  MultiProvider(
+    providers: [
+      ChangeNotifierProvider(
+        create: (_) => ThemeModeProvider(
+          appTheme: savedAppTheme,
+          useMaterialYou: savedUseMaterialYou,
+          accentColor: savedAccentColor,
+        ),
       ),
-    );
+      ChangeNotifierProvider(create: (_) => LocaleProvider(locale: savedLocale)),
+      ChangeNotifierProvider(create: (_) => EnergyUnitProvider(usesKilojoules: savedUsesKilojoules)),
+    ],
+    child: OpenNutriTrackerApp(userInitialized: userInitialized),
+  ),
+);
 
 class OpenNutriTrackerApp extends StatelessWidget {
   final bool userInitialized;
@@ -174,10 +182,7 @@ class OpenNutriTrackerApp extends StatelessWidget {
         } else if (accentColor != null) {
           final seed = Color(accentColor);
           lightScheme = ColorScheme.fromSeed(seedColor: seed);
-          darkScheme = ColorScheme.fromSeed(
-            seedColor: seed,
-            brightness: Brightness.dark,
-          );
+          darkScheme = ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark);
         } else {
           lightScheme = lightColorScheme;
           darkScheme = darkColorScheme;
@@ -187,24 +192,12 @@ class OpenNutriTrackerApp extends StatelessWidget {
     );
   }
 
-  Widget _buildMaterialApp(
-    BuildContext context,
-    ColorScheme lightScheme,
-    ColorScheme darkScheme,
-  ) {
+  Widget _buildMaterialApp(BuildContext context, ColorScheme lightScheme, ColorScheme darkScheme) {
     return MaterialApp(
       onGenerateTitle: (context) => S.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: lightScheme,
-        textTheme: appTextTheme,
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: darkScheme,
-        textTheme: appTextTheme,
-      ),
+      theme: ThemeData(useMaterial3: true, colorScheme: lightScheme, textTheme: appTextTheme),
+      darkTheme: ThemeData(useMaterial3: true, colorScheme: darkScheme, textTheme: appTextTheme),
       themeMode: Provider.of<ThemeModeProvider>(context).themeMode,
       locale: Provider.of<LocaleProvider>(context).locale,
       localizationsDelegates: const [
@@ -214,41 +207,28 @@ class OpenNutriTrackerApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
-      initialRoute: userInitialized
-          ? NavigationOptions.mainRoute
-          : NavigationOptions.onboardingRoute,
+      initialRoute: userInitialized ? NavigationOptions.mainRoute : NavigationOptions.onboardingRoute,
       routes: {
         NavigationOptions.mainRoute: (context) => const MainScreen(),
-        NavigationOptions.onboardingRoute: (context) =>
-            const OnboardingScreen(),
+        NavigationOptions.onboardingRoute: (context) => const OnboardingScreen(),
         NavigationOptions.settingsRoute: (context) => const SettingsScreen(),
-        NavigationOptions.accentColourRoute: (context) =>
-            const AccentColourScreen(),
+        NavigationOptions.accentColourRoute: (context) => const AccentColourScreen(),
         NavigationOptions.addMealRoute: (context) => const AddMealScreen(),
         NavigationOptions.scannerRoute: (context) => const ScannerScreen(),
-        NavigationOptions.mealDetailRoute: (context) =>
-            const MealDetailScreen(),
+        NavigationOptions.mealDetailRoute: (context) => const MealDetailScreen(),
         NavigationOptions.editMealRoute: (context) => const EditMealScreen(),
-        NavigationOptions.addActivityRoute: (context) =>
-            const AddActivityScreen(),
-        NavigationOptions.activityDetailRoute: (context) =>
-            const ActivityDetailScreen(),
-        NavigationOptions.imageFullScreenRoute: (context) =>
-            const ImageFullScreen(),
-        NavigationOptions.importMealScannerRoute: (context) =>
-            const ImportMealScannerScreen(),
-        NavigationOptions.importActivityScannerRoute: (context) =>
-            const ImportActivityScannerScreen(),
+        NavigationOptions.addActivityRoute: (context) => const AddActivityScreen(),
+        NavigationOptions.activityDetailRoute: (context) => const ActivityDetailScreen(),
+        NavigationOptions.imageFullScreenRoute: (context) => const ImageFullScreen(),
+        NavigationOptions.importMealScannerRoute: (context) => const ImportMealScannerScreen(),
+        NavigationOptions.importActivityScannerRoute: (context) => const ImportActivityScannerScreen(),
         NavigationOptions.recipesRoute: (context) => const RecipesPage(),
-        NavigationOptions.recipeBuilderRoute: (context) =>
-            const RecipeBuilderScreen(),
-        NavigationOptions.recipeDetailRoute: (context) =>
-            const RecipeDetailScreen(),
-        NavigationOptions.importRecipeScannerRoute: (context) =>
-            const ImportRecipeScannerScreen(),
-        NavigationOptions.weightHistoryRoute: (context) =>
-            const WeightHistoryScreen(),
+        NavigationOptions.recipeBuilderRoute: (context) => const RecipeBuilderScreen(),
+        NavigationOptions.recipeDetailRoute: (context) => const RecipeDetailScreen(),
+        NavigationOptions.importRecipeScannerRoute: (context) => const ImportRecipeScannerScreen(),
+        NavigationOptions.weightHistoryRoute: (context) => const WeightHistoryScreen(),
         NavigationOptions.fastingRoute: (context) => const FastingScreen(),
+        NavigationOptions.aiCaptureRoute: (context) => const AiCaptureScreen(),
       },
     );
   }

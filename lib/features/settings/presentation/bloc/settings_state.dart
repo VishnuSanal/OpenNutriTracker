@@ -33,6 +33,10 @@ class SettingsLoadedState extends SettingsState {
   final int dayStartOffsetMinutes; // #139 follow-up
   final bool useMaterialYou; // #415
   final int? accentColor; // #415 follow-up
+  // AI meal capture (opt-in)
+  final bool aiApiKeyPresent;
+  final String aiModel;
+  final bool aiConsentGiven;
 
   const SettingsLoadedState(
     this.versionNumber,
@@ -53,27 +57,33 @@ class SettingsLoadedState extends SettingsState {
     this.dayStartOffsetMinutes = 0,
     this.useMaterialYou = true,
     this.accentColor,
+    this.aiApiKeyPresent = false,
+    this.aiModel = ConfigEntity.defaultAiModel,
+    this.aiConsentGiven = false,
   });
 
   @override
   List<Object?> get props => [
-        versionNumber,
-        sendAnonymousData,
-        appTheme,
-        usesImperialUnits,
-        showActivityTracking,
-        showMealMacros,
-        notificationsEnabled,
-        notificationHour,
-        notificationMinute,
-        selectedLocale,
-        offCacheCount,
-        offCacheSizeBytes,
-        showMicronutrients,
-        usesKilojoules,
-        dayStartOffsetHours,
-        dayStartOffsetMinutes,
-        useMaterialYou,
-        accentColor,
-      ];
+    versionNumber,
+    sendAnonymousData,
+    appTheme,
+    usesImperialUnits,
+    showActivityTracking,
+    showMealMacros,
+    notificationsEnabled,
+    notificationHour,
+    notificationMinute,
+    selectedLocale,
+    offCacheCount,
+    offCacheSizeBytes,
+    showMicronutrients,
+    usesKilojoules,
+    dayStartOffsetHours,
+    dayStartOffsetMinutes,
+    useMaterialYou,
+    accentColor,
+    aiApiKeyPresent,
+    aiModel,
+    aiConsentGiven,
+  ];
 }

@@ -7931,6 +7931,554 @@ class S {
       args: [],
     );
   }
+  String get settingsAiMealCaptureTitle {
+    return Intl.message(
+      'AI meal capture (beta)',
+      name: 'settingsAiMealCaptureTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get settingsAiMealCaptureOnSubtitle {
+    return Intl.message(
+      'Enabled',
+      name: 'settingsAiMealCaptureOnSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get settingsAiMealCaptureOffSubtitle {
+    return Intl.message(
+      'Off — tap to set up',
+      name: 'settingsAiMealCaptureOffSubtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsIntro {
+    return Intl.message(
+      'Snap a photo of your meal and get an estimated nutrition breakdown to review before saving. This optional feature uses your own Google Gemini API key and sends the photo to Google only when you analyze it.',
+      name: 'aiSettingsIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsConsentSwitchTitle {
+    return Intl.message(
+      'Send photos to Google Gemini',
+      name: 'aiSettingsConsentSwitchTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsConsentGivenLabel {
+    return Intl.message(
+      'Privacy disclosure accepted',
+      name: 'aiSettingsConsentGivenLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsConsentNotGivenLabel {
+    return Intl.message(
+      'Required before you can analyze photos',
+      name: 'aiSettingsConsentNotGivenLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsApiKeyLabel {
+    return Intl.message(
+      'Google Gemini API key',
+      name: 'aiSettingsApiKeyLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsApiKeySavedLabel {
+    return Intl.message(
+      'A key is saved on this device',
+      name: 'aiSettingsApiKeySavedLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsApiKeyNotSetLabel {
+    return Intl.message(
+      'No key saved yet',
+      name: 'aiSettingsApiKeyNotSetLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsApiKeyStoredNote {
+    return Intl.message(
+      'Your key is stored only on this device in the secure keystore. It is never uploaded anywhere except to Google when you analyze a photo.',
+      name: 'aiSettingsApiKeyStoredNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsSaveKeyButton {
+    return Intl.message(
+      'Save key',
+      name: 'aiSettingsSaveKeyButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsClearKeyButton {
+    return Intl.message(
+      'Clear key',
+      name: 'aiSettingsClearKeyButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsModelLabel {
+    return Intl.message(
+      'Model',
+      name: 'aiSettingsModelLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsModelFlash {
+    return Intl.message(
+      'Flash — fast, free-tier friendly (recommended)',
+      name: 'aiSettingsModelFlash',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsModelFlashLite {
+    return Intl.message(
+      'Flash-Lite — fastest, lowest cost',
+      name: 'aiSettingsModelFlashLite',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsModelPro {
+    return Intl.message(
+      'Pro — most accurate',
+      name: 'aiSettingsModelPro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsPrivacyPolicyLink {
+    return Intl.message(
+      'Google privacy policy',
+      name: 'aiSettingsPrivacyPolicyLink',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsRevokeButton {
+    return Intl.message(
+      'Turn off and remove key',
+      name: 'aiSettingsRevokeButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsRevokeConfirmTitle {
+    return Intl.message(
+      'Turn off AI meal capture?',
+      name: 'aiSettingsRevokeConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsRevokeConfirmBody {
+    return Intl.message(
+      'This removes your stored API key and hides the capture button. You can set it up again at any time.',
+      name: 'aiSettingsRevokeConfirmBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsKeySavedSnack {
+    return Intl.message(
+      'API key saved',
+      name: 'aiSettingsKeySavedSnack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiSettingsKeyClearedSnack {
+    return Intl.message(
+      'API key removed',
+      name: 'aiSettingsKeyClearedSnack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiConsentTitle {
+    return Intl.message(
+      'Before you start',
+      name: 'aiConsentTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiConsentBody {
+    return Intl.message(
+      'When you analyze a meal photo, that photo is sent to Google\'s Gemini API for analysis using your own API key. It is sent only when you tap Analyze — never in the background. Estimates are approximate and are a self-tracking aid, not nutritional or medical advice. Do you want to continue?',
+      name: 'aiConsentBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiConsentAgreeButton {
+    return Intl.message(
+      'I understand',
+      name: 'aiConsentAgreeButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureTitle {
+    return Intl.message(
+      'Snap a meal',
+      name: 'aiCaptureTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureDisclaimerBanner {
+    return Intl.message(
+      'Estimates are approximate — review before saving. This is a self-tracking aid, not medical advice.',
+      name: 'aiCaptureDisclaimerBanner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureNoImageLabel {
+    return Intl.message(
+      'Take or choose a photo of your meal to get started.',
+      name: 'aiCaptureNoImageLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureAnalyzing {
+    return Intl.message(
+      'Analyzing your meal…',
+      name: 'aiCaptureAnalyzing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureCancel {
+    return Intl.message(
+      'Cancel',
+      name: 'aiCaptureCancel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureTakePhoto {
+    return Intl.message(
+      'Take photo',
+      name: 'aiCaptureTakePhoto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureChoosePhoto {
+    return Intl.message(
+      'Choose from library',
+      name: 'aiCaptureChoosePhoto',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiCaptureAnalyze {
+    return Intl.message(
+      'Analyze',
+      name: 'aiCaptureAnalyze',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewTitle {
+    return Intl.message(
+      'Review estimate',
+      name: 'aiReviewTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewSavedSnack {
+    return Intl.message(
+      'Added to your diary',
+      name: 'aiReviewSavedSnack',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemsLabel {
+    return Intl.message(
+      'Detected items',
+      name: 'aiReviewItemsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewAddItem {
+    return Intl.message(
+      'Add item',
+      name: 'aiReviewAddItem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewEditItem {
+    return Intl.message(
+      'Edit item',
+      name: 'aiReviewEditItem',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewBanner {
+    return Intl.message(
+      'Estimates are approximate — review before saving.',
+      name: 'aiReviewBanner',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewDateLabel {
+    return Intl.message(
+      'Date',
+      name: 'aiReviewDateLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewNoItemsLabel {
+    return Intl.message(
+      'No items. Add at least one before saving.',
+      name: 'aiReviewNoItemsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemKcalLabel {
+    return Intl.message(
+      'kcal',
+      name: 'aiReviewItemKcalLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewLowConfidenceLabel {
+    return Intl.message(
+      'Low confidence — please double-check',
+      name: 'aiReviewLowConfidenceLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewTotalLabel {
+    return Intl.message(
+      'Meal total',
+      name: 'aiReviewTotalLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewSaveButton {
+    return Intl.message(
+      'Save to diary',
+      name: 'aiReviewSaveButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewNotesLabel {
+    return Intl.message(
+      'Notes',
+      name: 'aiReviewNotesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemNameLabel {
+    return Intl.message(
+      'Name',
+      name: 'aiReviewItemNameLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemQuantityLabel {
+    return Intl.message(
+      'Quantity',
+      name: 'aiReviewItemQuantityLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemUnitLabel {
+    return Intl.message(
+      'Unit',
+      name: 'aiReviewItemUnitLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemCarbsLabel {
+    return Intl.message(
+      'Carbs (g)',
+      name: 'aiReviewItemCarbsLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemFatLabel {
+    return Intl.message(
+      'Fat (g)',
+      name: 'aiReviewItemFatLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiReviewItemProteinLabel {
+    return Intl.message(
+      'Protein (g)',
+      name: 'aiReviewItemProteinLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiErrorInvalidKey {
+    return Intl.message(
+      'Add a valid Google Gemini API key in Settings.',
+      name: 'aiErrorInvalidKey',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiErrorRateLimited {
+    return Intl.message(
+      'Rate limited by the API — try again shortly.',
+      name: 'aiErrorRateLimited',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiErrorNetwork {
+    return Intl.message(
+      'Couldn\'t reach the AI service. Check your connection.',
+      name: 'aiErrorNetwork',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiErrorNoFood {
+    return Intl.message(
+      'No food detected in this photo.',
+      name: 'aiErrorNoFood',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiErrorMalformed {
+    return Intl.message(
+      'Couldn\'t read the estimate — try another photo.',
+      name: 'aiErrorMalformed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get aiErrorUnknown {
+    return Intl.message(
+      'Something went wrong. Please try again.',
+      name: 'aiErrorUnknown',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addItemAiCaptureLabel {
+    return Intl.message(
+      'Snap a meal (AI)',
+      name: 'addItemAiCaptureLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  String get addItemAiCaptureExample {
+    return Intl.message(
+      'Estimate nutrition from a photo',
+      name: 'addItemAiCaptureExample',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -2,6 +2,8 @@
     package="com.opennutritracker.ont.opennutritracker">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- AI meal capture (opt-in): take a photo of a plate to estimate its nutrition -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <!-- #312: Notification reminders -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

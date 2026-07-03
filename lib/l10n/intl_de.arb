@@ -966,30 +966,105 @@
   "customMealsMergeConfirmContent": "Dadurch werden alle Einträge, die mit {loser} protokolliert wurden, ersetzt, sodass sie {winner} anzeigen. Außerdem wird {loser} aus deinen eigenen Mahlzeiten entfernt. Das kann nicht rückgängig gemacht werden.",
   "@customMealsMergeConfirmContent": {
     "placeholders": {
-      "loser": { "type": "String" },
-      "winner": { "type": "String" }
+      "loser": {
+        "type": "String"
+      },
+      "winner": {
+        "type": "String"
+      }
     }
   },
   "customMealsMergeConfirmAction": "Zusammenführen",
   "customMealsMergeSuccessSnackbarOne": "Zusammengeführt — {winner} hat jetzt 1 Eintrag.",
   "@customMealsMergeSuccessSnackbarOne": {
-    "placeholders": { "winner": { "type": "String" } }
+    "placeholders": {
+      "winner": {
+        "type": "String"
+      }
+    }
   },
   "customMealsMergeSuccessSnackbarOther": "Zusammengeführt — {winner} hat jetzt {count} Einträge.",
   "@customMealsMergeSuccessSnackbarOther": {
     "placeholders": {
-      "count": { "type": "int" },
-      "winner": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "winner": {
+        "type": "String"
+      }
     }
   },
   "fastingHomeChipBody": "Fasten · noch {remaining}",
   "@fastingHomeChipBody": {
     "placeholders": {
-      "remaining": { "type": "String" }
+      "remaining": {
+        "type": "String"
+      }
     }
   },
   "fastingNotificationChannelName": "Fasten-Timer",
   "fastingNotificationChannelDescription": "Einmalige Hinweise, wenn eine Fastenphase ihr Ziel erreicht.",
   "fastingNotificationCompleteTitle": "Fastenzeit abgeschlossen",
-  "fastingNotificationCompleteBody": "Deine Zielzeit wurde erreicht."
+  "fastingNotificationCompleteBody": "Deine Zielzeit wurde erreicht.",
+  "settingsAiMealCaptureTitle": "AI meal capture (beta)",
+  "settingsAiMealCaptureOnSubtitle": "Enabled",
+  "settingsAiMealCaptureOffSubtitle": "Off — tap to set up",
+  "aiSettingsIntro": "Snap a photo of your meal and get an estimated nutrition breakdown to review before saving. This optional feature uses your own Google Gemini API key and sends the photo to Google only when you analyze it.",
+  "aiSettingsConsentSwitchTitle": "Send photos to Google Gemini",
+  "aiSettingsConsentGivenLabel": "Privacy disclosure accepted",
+  "aiSettingsConsentNotGivenLabel": "Required before you can analyze photos",
+  "aiSettingsApiKeyLabel": "Google Gemini API key",
+  "aiSettingsApiKeySavedLabel": "A key is saved on this device",
+  "aiSettingsApiKeyNotSetLabel": "No key saved yet",
+  "aiSettingsApiKeyStoredNote": "Your key is stored only on this device in the secure keystore. It is never uploaded anywhere except to Google when you analyze a photo.",
+  "aiSettingsSaveKeyButton": "Save key",
+  "aiSettingsClearKeyButton": "Clear key",
+  "aiSettingsModelLabel": "Model",
+  "aiSettingsModelFlash": "Flash — fast, free-tier friendly (recommended)",
+  "aiSettingsModelFlashLite": "Flash-Lite — fastest, lowest cost",
+  "aiSettingsModelPro": "Pro — most accurate",
+  "aiSettingsPrivacyPolicyLink": "Google privacy policy",
+  "aiSettingsRevokeButton": "Turn off and remove key",
+  "aiSettingsRevokeConfirmTitle": "Turn off AI meal capture?",
+  "aiSettingsRevokeConfirmBody": "This removes your stored API key and hides the capture button. You can set it up again at any time.",
+  "aiSettingsKeySavedSnack": "API key saved",
+  "aiSettingsKeyClearedSnack": "API key removed",
+  "aiConsentTitle": "Before you start",
+  "aiConsentBody": "When you analyze a meal photo, that photo is sent to Google's Gemini API for analysis using your own API key. It is sent only when you tap Analyze — never in the background. Estimates are approximate and are a self-tracking aid, not nutritional or medical advice. Do you want to continue?",
+  "aiConsentAgreeButton": "I understand",
+  "aiCaptureTitle": "Snap a meal",
+  "aiCaptureDisclaimerBanner": "Estimates are approximate — review before saving. This is a self-tracking aid, not medical advice.",
+  "aiCaptureNoImageLabel": "Take or choose a photo of your meal to get started.",
+  "aiCaptureAnalyzing": "Analyzing your meal…",
+  "aiCaptureCancel": "Cancel",
+  "aiCaptureTakePhoto": "Take photo",
+  "aiCaptureChoosePhoto": "Choose from library",
+  "aiCaptureAnalyze": "Analyze",
+  "aiReviewTitle": "Review estimate",
+  "aiReviewSavedSnack": "Added to your diary",
+  "aiReviewItemsLabel": "Detected items",
+  "aiReviewAddItem": "Add item",
+  "aiReviewEditItem": "Edit item",
+  "aiReviewBanner": "Estimates are approximate — review before saving.",
+  "aiReviewDateLabel": "Date",
+  "aiReviewNoItemsLabel": "No items. Add at least one before saving.",
+  "aiReviewItemKcalLabel": "kcal",
+  "aiReviewLowConfidenceLabel": "Low confidence — please double-check",
+  "aiReviewTotalLabel": "Meal total",
+  "aiReviewSaveButton": "Save to diary",
+  "aiReviewNotesLabel": "Notes",
+  "aiReviewItemNameLabel": "Name",
+  "aiReviewItemQuantityLabel": "Quantity",
+  "aiReviewItemUnitLabel": "Unit",
+  "aiReviewItemCarbsLabel": "Carbs (g)",
+  "aiReviewItemFatLabel": "Fat (g)",
+  "aiReviewItemProteinLabel": "Protein (g)",
+  "aiErrorInvalidKey": "Add a valid Google Gemini API key in Settings.",
+  "aiErrorRateLimited": "Rate limited by the API — try again shortly.",
+  "aiErrorNetwork": "Couldn't reach the AI service. Check your connection.",
+  "aiErrorNoFood": "No food detected in this photo.",
+  "aiErrorMalformed": "Couldn't read the estimate — try another photo.",
+  "aiErrorUnknown": "Something went wrong. Please try again.",
+  "addItemAiCaptureLabel": "Snap a meal (AI)",
+  "addItemAiCaptureExample": "Estimate nutrition from a photo"
 }

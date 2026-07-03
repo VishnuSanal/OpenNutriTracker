@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:logging/logging.dart';
 import 'package:opennutritracker/core/data/data_source/remote_search_cache_data_source.dart';
 import 'package:opennutritracker/core/domain/entity/app_theme_entity.dart';
+import 'package:opennutritracker/core/domain/entity/config_entity.dart';
 import 'package:opennutritracker/core/domain/entity/tracked_day_entity.dart';
 import 'package:opennutritracker/core/domain/usecase/add_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/add_tracked_day_usecase.dart';
@@ -11,6 +12,7 @@ import 'package:opennutritracker/core/domain/usecase/get_kcal_goal_usecase.dart'
 import 'package:opennutritracker/core/domain/usecase/get_macro_goal_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/get_tracked_day_usecase.dart';
 import 'package:opennutritracker/core/utils/app_const.dart';
+import 'package:opennutritracker/features/ai_meal_capture/data/data_source/ai_api_key_data_source.dart';
 
 part 'settings_event.dart';
 
@@ -29,6 +31,9 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   // fibre / sat-fat / sugar sliders with the user's existing per-day
   // overrides rather than always starting from defaults.
   final GetTrackedDayUsecase _getTrackedDayUsecase;
+  // AI meal capture (opt-in): reads/writes the user's Google Gemini API key in
+  // secure storage. Only the "is a key present" flag reaches the UI state.
+  final AiApiKeyDataSource _aiApiKeyDataSource;
 
   SettingsBloc(
     this._getConfigUsecase,
@@ -38,6 +43,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     this._getMacroGoalUsecase,
     this._cachedOffMealDataSource,
     this._getTrackedDayUsecase,
+    this._aiApiKeyDataSource,
   ) : super(SettingsInitial()) {
     on<LoadSettingsEvent>((event, emit) async {
       emit(SettingsLoadingState());
@@ -46,8 +52,8 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       final appVersion = await AppConst.getVersionNumber();
       final usesImperialUnits = userConfig.usesImperialUnits;
       final offCacheCount = _cachedOffMealDataSource.count;
-      final offCacheSizeBytes = await _cachedOffMealDataSource
-          .getStorageSizeBytes();
+      final offCacheSizeBytes = await _cachedOffMealDataSource.getStorageSizeBytes();
+      final aiApiKeyPresent = await _aiApiKeyDataSource.hasApiKey();
 
       emit(
         SettingsLoadedState(
@@ -69,9 +75,38 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
           dayStartOffsetMinutes: userConfig.dayStartOffsetMinutes,
           useMaterialYou: userConfig.useMaterialYou,
           accentColor: userConfig.accentColor,
+          aiApiKeyPresent: aiApiKeyPresent,
+          aiModel: userConfig.effectiveAiModel,
+          aiConsentGiven: userConfig.aiConsentGiven,
         ),
       );
     });
+  }
+
+  /// AI meal capture: store the user's Google Gemini API key in secure storage.
+  Future<void> setAiApiKey(String apiKey) async {
+    await _aiApiKeyDataSource.setApiKey(apiKey);
+    add(LoadSettingsEvent());
+  }
+
+  /// AI meal capture: persist the selected Google Gemini model id.
+  Future<void> setAiModel(String model) async {
+    await _addConfigUsecase.setConfigAiModel(model);
+    add(LoadSettingsEvent());
+  }
+
+  /// AI meal capture: persist the one-time privacy-consent acknowledgement.
+  Future<void> setAiConsentGiven(bool consentGiven) async {
+    await _addConfigUsecase.setConfigAiConsentGiven(consentGiven);
+    add(LoadSettingsEvent());
+  }
+
+  /// AI meal capture: revoke consent and wipe the stored key. Disables the
+  /// capture entry point until the user opts in again.
+  Future<void> revokeAiConsentAndKey() async {
+    await _aiApiKeyDataSource.clearApiKey();
+    await _addConfigUsecase.setConfigAiConsentGiven(false);
+    add(LoadSettingsEvent());
   }
 
   Future<void> clearOffCache() async {
@@ -80,9 +115,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
   }
 
   void setHasAcceptedAnonymousData(bool hasAcceptedAnonymousData) {
-    _addConfigUsecase.setConfigHasAcceptedAnonymousData(
-      hasAcceptedAnonymousData,
-    );
+    _addConfigUsecase.setConfigHasAcceptedAnonymousData(hasAcceptedAnonymousData);
   }
 
   void setAppTheme(AppThemeEntity appTheme) async {
@@ -192,11 +225,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     await _addConfigUsecase.setConfigDailyWaterGoalMl(goalMl);
   }
 
-  Future<void> setMacroGoals(
-    double carbGoalPct,
-    double proteinGoalPct,
-    double fatGoalPct,
-  ) async {
+  Future<void> setMacroGoals(double carbGoalPct, double proteinGoalPct, double fatGoalPct) async {
     await _addConfigUsecase.setConfigMacroGoalPct(
       carbGoalPct.toInt() / 100,
       proteinGoalPct.toInt() / 100,
@@ -257,13 +286,9 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
   Future<void> updateTrackedDay(DateTime day) async {
     final totalKcalGoal = await _getKcalGoalUsecase.getKcalGoal();
-    final totalCarbsGoal = await _getMacroGoalUsecase.getCarbsGoal(
-      totalKcalGoal,
-    );
+    final totalCarbsGoal = await _getMacroGoalUsecase.getCarbsGoal(totalKcalGoal);
     final totalFatGoal = await _getMacroGoalUsecase.getFatsGoal(totalKcalGoal);
-    final totalProteinGoal = await _getMacroGoalUsecase.getProteinsGoal(
-      totalKcalGoal,
-    );
+    final totalProteinGoal = await _getMacroGoalUsecase.getProteinsGoal(totalKcalGoal);
 
     final hasTrackedDay = await _addTrackedDayUsecase.hasTrackedDay(day);
 

@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
 import 'package:opennutritracker/core/domain/entity/user_activity_entity.dart';
+import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
+import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/add_activity/presentation/add_activity_screen.dart';
 import 'package:opennutritracker/features/add_meal/presentation/add_meal_screen.dart';
 import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.dart';
+import 'package:opennutritracker/features/ai_meal_capture/data/data_source/ai_api_key_data_source.dart';
+import 'package:opennutritracker/features/ai_meal_capture/presentation/screens/ai_capture_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class AddItemBottomSheet extends StatelessWidget {
   final DateTime day;
   final bool showActivityTracking;
 
-  const AddItemBottomSheet({
-    super.key,
-    required this.day,
-    this.showActivityTracking = true,
-  });
+  const AddItemBottomSheet({super.key, required this.day, this.showActivityTracking = true});
 
   @override
   Widget build(BuildContext context) {
@@ -29,36 +29,32 @@ class AddItemBottomSheet extends StatelessWidget {
             child: Text(
               S.of(context).addItemLabel,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ),
+          _buildAiCaptureTile(context),
           if (showActivityTracking) ...[
             Semantics(
               identifier: 'add-item-activity',
               child: ListTile(
                 title: Text(
                   S.of(context).activityLabel,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
                 ),
                 subtitle: Text(
                   S.of(context).activityExample,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.7),
-                      ),
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                  ),
                 ),
                 // ignore: sized_box_for_whitespace
                 leading: Container(
                   height: double.infinity,
-                  child: Icon(
-                    UserActivityEntity.getIconData(),
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  child: Icon(UserActivityEntity.getIconData(), color: Theme.of(context).colorScheme.onSurface),
                 ),
                 onTap: () {
                   _showAddActivityScreen(context);
@@ -72,23 +68,16 @@ class AddItemBottomSheet extends StatelessWidget {
             child: ListTile(
               title: Text(
                 S.of(context).breakfastLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
               ),
               subtitle: Text(
                 S.of(context).breakfastExample,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
               ),
               // ignore: sized_box_for_whitespace
-              leading: Container(
-                height: double.infinity,
-                child: Icon(IntakeTypeEntity.breakfast.getIconData()),
-              ),
+              leading: Container(height: double.infinity, child: Icon(IntakeTypeEntity.breakfast.getIconData())),
               onTap: () {
                 _showAddItemScreen(context, AddMealType.breakfastType);
               },
@@ -99,23 +88,16 @@ class AddItemBottomSheet extends StatelessWidget {
             child: ListTile(
               title: Text(
                 S.of(context).lunchLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
               ),
               subtitle: Text(
                 S.of(context).lunchExample,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
               ),
               // ignore: sized_box_for_whitespace
-              leading: Container(
-                height: double.infinity,
-                child: Icon(IntakeTypeEntity.lunch.getIconData()),
-              ),
+              leading: Container(height: double.infinity, child: Icon(IntakeTypeEntity.lunch.getIconData())),
               onTap: () {
                 _showAddItemScreen(context, AddMealType.lunchType);
               },
@@ -126,23 +108,16 @@ class AddItemBottomSheet extends StatelessWidget {
             child: ListTile(
               title: Text(
                 S.of(context).dinnerLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
               ),
               subtitle: Text(
                 S.of(context).dinnerExample,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
               ),
               // ignore: sized_box_for_whitespace
-              leading: Container(
-                height: double.infinity,
-                child: Icon(IntakeTypeEntity.dinner.getIconData()),
-              ),
+              leading: Container(height: double.infinity, child: Icon(IntakeTypeEntity.dinner.getIconData())),
               onTap: () {
                 _showAddItemScreen(context, AddMealType.dinnerType);
               },
@@ -153,23 +128,16 @@ class AddItemBottomSheet extends StatelessWidget {
             child: ListTile(
               title: Text(
                 S.of(context).snackLabel,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface,
-                    ),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
               ),
               subtitle: Text(
                 S.of(context).snackExample,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
               ),
               // ignore: sized_box_for_whitespace
-              leading: Container(
-                height: double.infinity,
-                child: Icon(IntakeTypeEntity.snack.getIconData()),
-              ),
+              leading: Container(height: double.infinity, child: Icon(IntakeTypeEntity.snack.getIconData())),
               onTap: () {
                 _showAddItemScreen(context, AddMealType.snackType);
               },
@@ -180,19 +148,67 @@ class AddItemBottomSheet extends StatelessWidget {
     );
   }
 
+  /// The AI capture entry point only appears once the user has opted in:
+  /// a stored API key AND accepted the one-time privacy disclosure. Default
+  /// builds show nothing here, keeping the local-first behaviour unchanged.
+  Widget _buildAiCaptureTile(BuildContext context) {
+    return FutureBuilder<bool>(
+      future: _isAiCaptureEnabled(),
+      builder: (context, snapshot) {
+        if (snapshot.data != true) return const SizedBox.shrink();
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              identifier: 'add-item-ai-capture',
+              child: ListTile(
+                title: Text(
+                  S.of(context).addItemAiCaptureLabel,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: Theme.of(context).colorScheme.onSurface),
+                ),
+                subtitle: Text(
+                  S.of(context).addItemAiCaptureExample,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+                  ),
+                ),
+                // ignore: sized_box_for_whitespace
+                leading: Container(
+                  height: double.infinity,
+                  child: Icon(Icons.auto_awesome_outlined, color: Theme.of(context).colorScheme.onSurface),
+                ),
+                onTap: () => _showAiCaptureScreen(context),
+              ),
+            ),
+            const Divider(indent: 16, endIndent: 16),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<bool> _isAiCaptureEnabled() async {
+    final config = await locator<GetConfigUsecase>().getConfig();
+    if (!config.aiConsentGiven) return false;
+    return locator<AiApiKeyDataSource>().hasApiKey();
+  }
+
+  void _showAiCaptureScreen(BuildContext context) {
+    Navigator.of(context).pop(); // Close bottom sheet
+    Navigator.of(context).pushNamed(NavigationOptions.aiCaptureRoute, arguments: AiCaptureScreenArguments(day));
+  }
+
   void _showAddItemScreen(BuildContext context, AddMealType itemType) {
     Navigator.of(context).pop(); // Close bottom sheet
-    Navigator.of(context).pushNamed(
-      NavigationOptions.addMealRoute,
-      arguments: AddMealScreenArguments(itemType, day),
-    );
+    Navigator.of(context).pushNamed(NavigationOptions.addMealRoute, arguments: AddMealScreenArguments(itemType, day));
   }
 
   void _showAddActivityScreen(BuildContext context) {
     Navigator.of(context).pop();
-    Navigator.of(context).pushNamed(
-      NavigationOptions.addActivityRoute,
-      arguments: AddActivityScreenArguments(day: day),
-    );
+    Navigator.of(
+      context,
+    ).pushNamed(NavigationOptions.addActivityRoute, arguments: AddActivityScreenArguments(day: day));
   }
 }
