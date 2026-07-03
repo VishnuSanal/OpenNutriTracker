@@ -18,12 +18,8 @@ class ConfigRepository {
     await _configDataSource.setConfigDisclaimer(hasAcceptedDisclaimer);
   }
 
-  Future<void> setConfigHasAcceptedAnonymousData(
-    bool hasAcceptedAnonymousData,
-  ) async {
-    await _configDataSource.setConfigAcceptedAnonymousData(
-      hasAcceptedAnonymousData,
-    );
+  Future<void> setConfigHasAcceptedAnonymousData(bool hasAcceptedAnonymousData) async {
+    await _configDataSource.setConfigAcceptedAnonymousData(hasAcceptedAnonymousData);
   }
 
   Future<bool> getConfigHasAcceptedAnonymousData() async {
@@ -36,9 +32,7 @@ class ConfigRepository {
   }
 
   Future<void> setConfigAppTheme(AppThemeEntity appTheme) async {
-    await _configDataSource.setConfigAppTheme(
-      AppThemeDBO.fromAppThemeEntity(appTheme),
-    );
+    await _configDataSource.setConfigAppTheme(AppThemeDBO.fromAppThemeEntity(appTheme));
   }
 
   Future<ConfigEntity> getConfig() async {
@@ -121,9 +115,7 @@ class ConfigRepository {
     await _configDataSource.setDiarySortPreference(mealKey, sortIndex);
   }
 
-  Future<void> setConfigNutrientPanelVisibility(
-    Map<String, bool> visibility,
-  ) async {
+  Future<void> setConfigNutrientPanelVisibility(Map<String, bool> visibility) async {
     await _configDataSource.setConfigNutrientPanelVisibility(visibility);
   }
 
@@ -149,5 +141,13 @@ class ConfigRepository {
 
   Future<void> setConfigAccentColor(int? value) async {
     await _configDataSource.setConfigAccentColor(value);
+  }
+
+  Future<void> setConfigAiModel(String? model) async {
+    await _configDataSource.setConfigAiModel(model);
+  }
+
+  Future<void> setConfigAiConsentGiven(bool consentGiven) async {
+    await _configDataSource.setConfigAiConsentGiven(consentGiven);
   }
 }

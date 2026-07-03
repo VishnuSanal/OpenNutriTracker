@@ -15,12 +15,8 @@ class AddConfigUsecase {
     _configRepository.setConfigDisclaimer(hasAcceptedDisclaimer);
   }
 
-  Future<void> setConfigHasAcceptedAnonymousData(
-    bool hasAcceptedAnonymousData,
-  ) async {
-    await _configRepository.setConfigHasAcceptedAnonymousData(
-      hasAcceptedAnonymousData,
-    );
+  Future<void> setConfigHasAcceptedAnonymousData(bool hasAcceptedAnonymousData) async {
+    await _configRepository.setConfigHasAcceptedAnonymousData(hasAcceptedAnonymousData);
   }
 
   Future<void> setConfigAppTheme(AppThemeEntity appTheme) async {
@@ -35,16 +31,8 @@ class AddConfigUsecase {
     await _configRepository.setConfigKcalAdjustment(kcalAdjustment);
   }
 
-  Future<void> setConfigMacroGoalPct(
-    double carbGoalPct,
-    double proteinGoalPct,
-    double fatPctGoal,
-  ) async {
-    await _configRepository.setUserMacroPct(
-      carbGoalPct,
-      proteinGoalPct,
-      fatPctGoal,
-    );
+  Future<void> setConfigMacroGoalPct(double carbGoalPct, double proteinGoalPct, double fatPctGoal) async {
+    await _configRepository.setUserMacroPct(carbGoalPct, proteinGoalPct, fatPctGoal);
   }
 
   Future<void> setConfigShowActivityTracking(bool show) async {
@@ -83,9 +71,7 @@ class AddConfigUsecase {
     await _configRepository.setDiarySortPreference(mealKey, sortIndex);
   }
 
-  Future<void> setConfigNutrientPanelVisibility(
-    Map<String, bool> visibility,
-  ) async {
+  Future<void> setConfigNutrientPanelVisibility(Map<String, bool> visibility) async {
     await _configRepository.setConfigNutrientPanelVisibility(visibility);
   }
 
@@ -107,5 +93,13 @@ class AddConfigUsecase {
 
   Future<void> setConfigAccentColor(int? value) async {
     await _configRepository.setConfigAccentColor(value);
+  }
+
+  Future<void> setConfigAiModel(String? model) async {
+    await _configRepository.setConfigAiModel(model);
+  }
+
+  Future<void> setConfigAiConsentGiven(bool consentGiven) async {
+    await _configRepository.setConfigAiConsentGiven(consentGiven);
   }
 }

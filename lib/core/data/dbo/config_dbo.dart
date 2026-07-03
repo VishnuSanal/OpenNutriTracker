@@ -94,6 +94,17 @@ class ConfigDBO extends HiveObject {
   // the static palette elsewhere.
   @HiveField(26)
   int? accentColor;
+  // AI meal capture (opt-in): the selected Google Gemini model id used for
+  // photo analysis. Null means "use the default" (see [ConfigEntity.aiModel]).
+  // The user's API key is NOT stored here — it lives in flutter_secure_storage.
+  @HiveField(27)
+  String? aiModel;
+  // AI meal capture (opt-in): whether the user has accepted the one-time
+  // privacy disclosure that their photo will be sent to Google's Gemini API.
+  // Null means "not yet accepted". The capture entry point stays hidden until
+  // this is true and an API key is stored.
+  @HiveField(28)
+  bool? aiConsentGiven;
 
   ConfigDBO(
     this.hasAcceptedDisclaimer,
@@ -120,10 +131,11 @@ class ConfigDBO extends HiveObject {
     this.fastingWarningAcknowledged,
     this.useMaterialYou,
     this.accentColor,
+    this.aiModel,
+    this.aiConsentGiven,
   });
 
-  factory ConfigDBO.empty() =>
-      ConfigDBO(false, false, false, AppThemeDBO.system);
+  factory ConfigDBO.empty() => ConfigDBO(false, false, false, AppThemeDBO.system);
 
   factory ConfigDBO.fromConfigEntity(ConfigEntity entity) => ConfigDBO(
     entity.hasAcceptedDisclaimer,
@@ -133,8 +145,7 @@ class ConfigDBO extends HiveObject {
     usesImperialUnits: entity.usesImperialUnits,
   );
 
-  factory ConfigDBO.fromJson(Map<String, dynamic> json) =>
-      _$ConfigDBOFromJson(json);
+  factory ConfigDBO.fromJson(Map<String, dynamic> json) => _$ConfigDBOFromJson(json);
 
   Map<String, dynamic> toJson() => _$ConfigDBOToJson(this);
 }

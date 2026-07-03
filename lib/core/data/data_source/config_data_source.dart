@@ -13,8 +13,7 @@ class ConfigDataSource {
 
   Future<bool> configInitialized() async => _configBox.containsKey(_configKey);
 
-  Future<void> initializeConfig() async =>
-      _configBox.put(_configKey, ConfigDBO.empty());
+  Future<void> initializeConfig() async => _configBox.put(_configKey, ConfigDBO.empty());
 
   Future<void> addConfig(ConfigDBO configDBO) async {
     _log.fine('Adding new config item to db');
@@ -22,20 +21,14 @@ class ConfigDataSource {
   }
 
   Future<void> setConfigDisclaimer(bool hasAcceptedDisclaimer) async {
-    _log.fine(
-      'Updating config hasAcceptedDisclaimer to $hasAcceptedDisclaimer',
-    );
+    _log.fine('Updating config hasAcceptedDisclaimer to $hasAcceptedDisclaimer');
     final config = _configBox.get(_configKey);
     config?.hasAcceptedDisclaimer = hasAcceptedDisclaimer;
     await config?.save();
   }
 
-  Future<void> setConfigAcceptedAnonymousData(
-    bool hasAcceptedAnonymousData,
-  ) async {
-    _log.fine(
-      'Updating config hasAcceptedAnonymousData to $hasAcceptedAnonymousData',
-    );
+  Future<void> setConfigAcceptedAnonymousData(bool hasAcceptedAnonymousData) async {
+    _log.fine('Updating config hasAcceptedAnonymousData to $hasAcceptedAnonymousData');
     final config = _configBox.get(_configKey);
     config?.hasAcceptedSendAnonymousData = hasAcceptedAnonymousData;
     await config?.save();
@@ -193,17 +186,12 @@ class ConfigDataSource {
     // Build a fresh Map<String, int> so the write doesn't share storage with
     // whatever map type Hive handed back, and so the cast lands eagerly
     // rather than lazily at read time.
-    final next = <String, int>{
-      if (current != null) ...Map<String, int>.from(current),
-      mealKey: sortIndex,
-    };
+    final next = <String, int>{if (current != null) ...Map<String, int>.from(current), mealKey: sortIndex};
     config.diarySortPreferences = next;
     await config.save();
   }
 
-  Future<void> setConfigNutrientPanelVisibility(
-    Map<String, bool> visibility,
-  ) async {
+  Future<void> setConfigNutrientPanelVisibility(Map<String, bool> visibility) async {
     _log.fine('Updating nutrientPanelVisibility to $visibility');
     final config = _configBox.get(_configKey);
     // Persist a defensive copy — Hive serialises whatever we hand it, and a
@@ -251,6 +239,20 @@ class ConfigDataSource {
     _log.fine('Updating config accentColor to $value');
     final config = _configBox.get(_configKey);
     config?.accentColor = value;
+    await config?.save();
+  }
+
+  Future<void> setConfigAiModel(String? model) async {
+    _log.fine('Updating config aiModel to $model');
+    final config = _configBox.get(_configKey);
+    config?.aiModel = model;
+    await config?.save();
+  }
+
+  Future<void> setConfigAiConsentGiven(bool consentGiven) async {
+    _log.fine('Updating config aiConsentGiven to $consentGiven');
+    final config = _configBox.get(_configKey);
+    config?.aiConsentGiven = consentGiven;
     await config?.save();
   }
 

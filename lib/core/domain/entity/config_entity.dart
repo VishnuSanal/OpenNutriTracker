@@ -49,8 +49,7 @@ class ConfigEntity extends Equatable {
   // nutrient — see [isNutrientVisible].
   final Map<String, bool> nutrientPanelVisibility;
   final int dayStartOffsetHours; // #139: 0-23, default 0 (wall-clock midnight)
-  final int
-  dayStartOffsetMinutes; // #139 follow-up: 0-59, composes additively with hours
+  final int dayStartOffsetMinutes; // #139 follow-up: 0-59, composes additively with hours
   // #32: nullable so "I haven't picked yet" can fall back to a
   // gendered default at read time. Once the user has touched the
   // setting, their override is persisted and survives a profile edit.
@@ -68,6 +67,20 @@ class ConfigEntity extends Equatable {
   // Material You when set. Null means "use the platform default" — Material
   // You on Android 12+, the static palette elsewhere.
   final int? accentColor;
+  // AI meal capture (opt-in): the selected Google Gemini model id. Null falls
+  // back to [defaultAiModel]. The API key itself is a secret and lives in
+  // flutter_secure_storage, never in this config.
+  final String? aiModel;
+  // AI meal capture (opt-in): whether the user accepted the one-time privacy
+  // disclosure. The capture entry point stays hidden until this is true and an
+  // API key is stored.
+  final bool aiConsentGiven;
+
+  /// Default Google Gemini model for AI meal capture when the user has not
+  /// picked one. Flash balances vision quality against cost and is generous on
+  /// the free tier. The Flash-Lite (cheaper) and Pro (higher-accuracy)
+  /// alternatives are offered in Settings.
+  static const String defaultAiModel = 'gemini-2.5-flash';
 
   /// Default daily water goal in millilitres for the home chip when the
   /// user has not picked one yet.
@@ -135,7 +148,13 @@ class ConfigEntity extends Equatable {
     this.fastingWarningAcknowledged = false,
     this.useMaterialYou = true,
     this.accentColor,
+    this.aiModel,
+    this.aiConsentGiven = false,
   });
+
+  /// The effective AI model id — the user's stored choice, or [defaultAiModel]
+  /// when they have not picked one.
+  String get effectiveAiModel => aiModel ?? defaultAiModel;
 
   /// Resolves the daily water goal for the home chip. Returns the user's
   /// stored override if one exists, otherwise the gendered seed default
@@ -143,10 +162,7 @@ class ConfigEntity extends Equatable {
   /// reasoning and citations). Non-binary users fall back to the same
   /// `CaloriesProfileEntity` they pick for TDEE — averaged sits at the
   /// midpoint of the female / male figures.
-  int effectiveDailyWaterGoalMl(
-    UserGenderEntity gender, {
-    CaloriesProfileEntity? caloriesProfile,
-  }) {
+  int effectiveDailyWaterGoalMl(UserGenderEntity gender, {CaloriesProfileEntity? caloriesProfile}) {
     final stored = dailyWaterGoalMl;
     if (stored != null) return stored;
     return seedWaterGoalForGender(gender, caloriesProfile: caloriesProfile);
@@ -155,10 +171,7 @@ class ConfigEntity extends Equatable {
   /// Gendered seed used when no override is stored. Public so the goal
   /// dialog can show "reset to the gender-appropriate default" without
   /// having to recompute the rules itself.
-  static int seedWaterGoalForGender(
-    UserGenderEntity gender, {
-    CaloriesProfileEntity? caloriesProfile,
-  }) {
+  static int seedWaterGoalForGender(UserGenderEntity gender, {CaloriesProfileEntity? caloriesProfile}) {
     switch (gender) {
       case UserGenderEntity.male:
         return waterGoalMaleMl;
@@ -185,8 +198,7 @@ class ConfigEntity extends Equatable {
   /// when comparing two `DateTime`s under the configured boundary. Hours and
   /// minutes compose additively, so 4 h + 30 m and 0 h + 270 m both resolve
   /// to the same 270-minute shift.
-  int get dayStartOffsetTotalMinutes =>
-      dayStartOffsetHours * 60 + dayStartOffsetMinutes;
+  int get dayStartOffsetTotalMinutes => dayStartOffsetHours * 60 + dayStartOffsetMinutes;
 
   factory ConfigEntity.fromConfigDBO(ConfigDBO dbo) => ConfigEntity(
     dbo.hasAcceptedDisclaimer,
@@ -206,17 +218,17 @@ class ConfigEntity extends Equatable {
     selectedLocale: dbo.selectedLocale,
     showMicronutrients: dbo.showMicronutrients ?? false,
     usesKilojoules: dbo.usesKilojoules ?? false,
-    mealKcalSharesPct:
-        _sanitiseShares(dbo.mealKcalSharesPct) ?? defaultMealKcalSharesPct,
+    mealKcalSharesPct: _sanitiseShares(dbo.mealKcalSharesPct) ?? defaultMealKcalSharesPct,
     diarySortPreferences: dbo.diarySortPreferences,
-    nutrientPanelVisibility:
-        dbo.nutrientPanelVisibility ?? const <String, bool>{},
+    nutrientPanelVisibility: dbo.nutrientPanelVisibility ?? const <String, bool>{},
     dayStartOffsetHours: _normaliseOffsetHours(dbo.dayStartOffsetHours),
     dayStartOffsetMinutes: _normaliseOffsetMinutes(dbo.dayStartOffsetMinutes),
     dailyWaterGoalMl: _normaliseWaterGoal(dbo.dailyWaterGoalMl),
     fastingWarningAcknowledged: dbo.fastingWarningAcknowledged ?? false,
     useMaterialYou: dbo.useMaterialYou ?? true,
     accentColor: _normaliseAccentColor(dbo.accentColor),
+    aiModel: dbo.aiModel,
+    aiConsentGiven: dbo.aiConsentGiven ?? false,
   );
 
   /// Returns the recommended kcal target for [mealKey] given a daily goal.
@@ -295,5 +307,7 @@ class ConfigEntity extends Equatable {
     fastingWarningAcknowledged,
     useMaterialYou,
     accentColor,
+    aiModel,
+    aiConsentGiven,
   ];
 }
